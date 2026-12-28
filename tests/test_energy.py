@@ -32,15 +32,37 @@ def test_gpu_count_from_power_budget(outputs):
 
 
 def test_storage_capacity_from_deliverable_energy(assumptions, outputs):
-    # The arithmetic behind the printed table row: 14.5 TWh at 85% gives about 17 TWh.
-    assert energy.storage_capacity_twh(14.5, 0.85) == pytest.approx(17, abs=0.1)
-    # From the report's own inputs the chain is 12.325 TWh delivered -> 14.5 TWh capacity.
+    # From the report's own inputs: 1 TW x 12.325 dark hours = 12.325 TWh delivered per sol,
+    # and 12.325 / 0.85 = 14.5 TWh of capacity (section IV of the report).
     assert outputs["energy_from_storage_per_sol_twh"] == pytest.approx(12.325)
     assert outputs["storage_capacity_twh"] == pytest.approx(14.5, abs=0.01)
-    # So the printed 17 TWh is not reproduced, and the gap is recorded, not hidden.
-    finding = {f.key: f for f in energy.compare(outputs, assumptions)}["storage_capacity_twh"]
-    assert not finding.reproduced
-    assert finding.gap == pytest.approx(14.5 - 17, abs=0.01)
+    # Version 1.0 printed ~17 TWh in the summary table: 14.5 / 0.85, the efficiency applied
+    # a second time. Corrected to ~14.5 TWh on 2026-12-29, so both figures now reproduce.
+    assert energy.storage_capacity_twh(14.5, 0.85) == pytest.approx(17.06, abs=0.01)
+    findings = {f.key: f for f in energy.compare(outputs, assumptions)}
+    assert findings["storage_capacity_twh"].printed == 14.5
+    assert findings["storage_capacity_twh"].reproduced
+    assert findings["energy_from_storage_per_sol_twh"].printed == 12.325
+    assert findings["energy_from_storage_per_sol_twh"].reproduced
+
+
+def test_report_source_prints_one_storage_capacity():
+    tex = (ROOT / "latex_source" / "Final.tex").read_text(encoding="utf-8")
+    assert "17 TWh" not in tex
+    assert "14.5 TWh of deliverable" not in tex
+    assert "14.5 TWh deliverable" not in tex
+    summary_row = next(
+        line for line in tex.splitlines() if line.startswith("Energy Storage Capacity &")
+    )
+    assert "$\\sim$14.5 TWh" in summary_row
+    assert "12.3 TWh" in summary_row
+
+
+def test_pyyaml_is_declared_and_caches_are_ignored():
+    requirements = (ROOT / "model" / "requirements.txt").read_text(encoding="utf-8")
+    assert any(line.strip().lower().startswith("pyyaml") for line in requirements.splitlines())
+    ignored = (ROOT / ".gitignore").read_text(encoding="utf-8").splitlines()
+    assert "__pycache__/" in ignored
 
 
 def test_peak_solar_capacity_matches_report(assumptions, outputs):
@@ -105,3 +127,5 @@ def test_findings_file_states_each_headline_figure(assumptions, outputs):
         row = next(line for line in text.splitlines() if f"`{finding.key}`" in line)
         assert "reproduced" in row
         assert ("not reproduced" in row) == (not finding.reproduced)
+    assert all(f.reproduced for f in findings)
+    assert "Erratum" in text and "2026-12-29" in text
