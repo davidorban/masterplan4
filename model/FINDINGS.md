@@ -44,13 +44,15 @@ No other figure depends on the 17 TWh: the Megapack count, peak solar capacity a
 already computed from the section IV chain. The site pages (`index.html`, `pages/`) never carried a
 storage figure.
 
-Not regenerated, so still carrying the version 1.0 figure:
+Regenerated on the same day from the corrected source, so they now carry ~14.5 TWh:
 
-- `static/pdf/masterplan4.pdf`: "~17 TWh" and "~14.5 TWh deliverable energy per sol" in the summary
-  table, "14.5 TWh of deliverable energy per sol" in the text above it, "~17 TWh" in the Phase 2
-  figure.
-- `latex_source/images/inline-diagram-5170859218.png` and its identical copy
-  `static/images/diagrams/inline-diagram-5170859218.png`: "~17 TWh" on the Energy Storage note.
+- `static/pdf/masterplan4.pdf`: rebuilt from `latex_source/Final.tex` with latexmk (pdfLaTeX). A word-by-word
+  comparison with version 1.0 shows the three corrected passages and no other change. It has 58 pages
+  (version 1.0 had 59, from a different PDF producer) and keeps the date of version 1.0, May 26, 2025,
+  now fixed in the source where `\today` stood.
+- `latex_source/images/inline-diagram-5170859218.png` and its copy
+  `static/images/diagrams/inline-diagram-5170859218.png`: rendered again with PlantUML 1.2026.10 from the
+  diagram source kept in `Final.tex`.
 
 Readings under which ~17 TWh could stand, and why the text does not support them:
 
