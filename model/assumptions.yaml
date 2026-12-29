@@ -1,0 +1,91 @@
+# Inputs of the energy and hardware model for Master Plan 4 (report version 1, 2025-05-26).
+# Each input: value, unit, source, location in latex_source/Final.tex, as_of.
+# An input with no outside source is marked "author's assumption".
+# Line numbers refer to latex_source/Final.tex at commit 030c59c; the 2026-12-29 storage
+# correction (see FINDINGS.md, Erratum) edited lines 757, 824 and 1818 in place.
+
+inputs:
+  continuous_power_w:
+    value: 1.0e+12
+    unit: W
+    source: "author's assumption (plan target: 1 TW continuous for AI computation)"
+    location: "Final.tex line 821, table 'Key Technical Requirements for TW Colossus and Supporting Infrastructure'"
+    as_of: "2025-05-26"
+  gpu_power_w:
+    value: 1400
+    unit: W per GPU
+    source: "author's assumption (footnote: 'Estimate based on current high-end GPU power consumption')"
+    location: "Final.tex lines 762 and 825"
+    as_of: "2025-05-26"
+  solar_irradiance_w_per_m2:
+    value: 590
+    unit: W/m2
+    source: "Appelbaum, J. and Flood, D. J. (1989), Solar Radiation on Mars, NASA Technical Memorandum 102299, https://ntrs.nasa.gov/api/citations/19890018252/downloads/19890018252.pdf"
+    location: "Final.tex line 2267"
+    as_of: "1989"
+  panel_efficiency:
+    value: 0.25
+    unit: fraction
+    source: "author's assumption (projected for Mars-optimized designs)"
+    location: "Final.tex lines 734 and 2288"
+    as_of: "2025-05-26"
+  system_derating:
+    value: 0.50
+    unit: fraction
+    source: "author's assumption (atmospheric losses, dust, temperature effects, wiring)"
+    location: "Final.tex line 2288"
+    as_of: "2025-05-26"
+  storage_round_trip_efficiency:
+    value: 0.85
+    unit: fraction
+    source: "author's assumption"
+    location: "Final.tex line 2288"
+    as_of: "2025-05-26"
+  sol_hours:
+    value: 24.65
+    unit: h
+    source: "Appelbaum, J. and Flood, D. J. (1989), Solar Radiation on Mars, NASA Technical Memorandum 102299"
+    location: "Final.tex line 2288"
+    as_of: "1989"
+  daylight_hours_per_sol:
+    value: 12.325
+    unit: h
+    source: "author's assumption (half of a sol)"
+    location: "Final.tex line 2288"
+    as_of: "2025-05-26"
+
+# Figures as printed in the report source, for comparison with the model's outputs.
+# Version 1.0 printed storage_capacity_twh as ~17 and called 14.5 TWh the deliverable
+# energy; both were corrected in Final.tex on 2026-12-29.
+# tolerance is relative and covers the rounding of the printed figure.
+printed_figures:
+  gpu_count:
+    value: 714.0e+6
+    unit: GPUs
+    headline: true
+    tolerance: 0.005
+    location: "Final.tex lines 762 and 825"
+  peak_solar_capacity_tw:
+    value: 2.18
+    unit: TW
+    headline: true
+    tolerance: 0.005
+    location: "Final.tex lines 822 and 2288"
+  storage_capacity_twh:
+    value: 14.5
+    unit: TWh
+    headline: true
+    tolerance: 0.005
+    location: "Final.tex lines 757, 824, 2323 and 2359"
+  energy_from_storage_per_sol_twh:
+    value: 12.325
+    unit: TWh
+    headline: true
+    tolerance: 0.005
+    location: "Final.tex lines 2323 and 2358 (rounded to ~12.3 at lines 757 and 824)"
+  array_area_km2:
+    value: 29500
+    unit: km2
+    headline: false
+    tolerance: 0.005
+    location: "Final.tex lines 823 and 2303"
