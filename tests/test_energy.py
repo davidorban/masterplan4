@@ -48,7 +48,9 @@ def test_storage_capacity_from_deliverable_energy(assumptions, outputs):
 
 def test_report_source_prints_one_storage_capacity():
     tex = (ROOT / "latex_source" / "Final.tex").read_text(encoding="utf-8")
-    assert "17 TWh" not in tex
+    # The erratum on the title page names the withdrawn figure once; nowhere else may it stand.
+    with_figure = [line for line in tex.splitlines() if "17 TWh" in line]
+    assert len(with_figure) == 1 and with_figure[0].startswith("\\textbf{Erratum, 29 December 2026.}")
     assert "14.5 TWh of deliverable" not in tex
     assert "14.5 TWh deliverable" not in tex
     summary_row = next(

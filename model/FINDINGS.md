@@ -46,8 +46,11 @@ storage figure.
 
 Regenerated on the same day from the corrected source, so they now carry ~14.5 TWh:
 
+The title page of the rebuilt PDF carries an erratum that names the withdrawn ~17 TWh and the reason; it is
+the only place where that figure still stands.
+
 - `static/pdf/masterplan4.pdf`: rebuilt from `latex_source/Final.tex` with latexmk (pdfLaTeX). A word-by-word
-  comparison with version 1.0 shows the three corrected passages and no other change. It has 58 pages
+  comparison with version 1.0 shows the three corrected passages, the erratum and no other change. It has 58 pages
   (version 1.0 had 59, from a different PDF producer) and keeps the date of version 1.0, May 26, 2025,
   now fixed in the source where `\today` stood.
 - `latex_source/images/inline-diagram-5170859218.png` and its copy
